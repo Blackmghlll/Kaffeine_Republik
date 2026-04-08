@@ -1,51 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaffeine Republik — Coffee Roasters</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--black:#0f0f0e;--dark:#1c1a17;--wood:#c8a96e;--yellow:#f0c832;--warm:#e8d5a0;--off:#f7f2e8;--grey:#3a3730;--muted:#7a7060}
 html{scroll-behavior:smooth}
 body{background:var(--off);color:var(--dark);font-family:'DM Mono',monospace;overflow-x:hidden}
-
-/* ── CURSOR (desktop only) ── */
+body.ar{font-family:'Cairo',sans-serif}
+ 
+/* ── CURSOR desktop only ── */
 .cur,.cur-r{display:none}
 @media(pointer:fine){
   body{cursor:none}
   .cur{display:block;width:10px;height:10px;background:var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s}
   .cur-r{display:block;width:32px;height:32px;border:1.5px solid var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s cubic-bezier(.23,1,.32,1)}
 }
-
+ 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 52px;background:rgba(15,15,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,200,50,.12);gap:12px}
-.n-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.18em;color:var(--yellow);flex-shrink:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 52px;background:rgba(15,15,14,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,200,50,.12);gap:12px}
+.n-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.18em;color:var(--yellow);flex-shrink:0;text-decoration:none}
+body.ar .n-logo{font-family:'Cairo',sans-serif;letter-spacing:0;font-weight:700;font-size:1.1rem}
 .n-logo small{color:var(--warm);font-size:.55rem;letter-spacing:.35em;display:block;margin-top:-4px}
+body.ar .n-logo small{font-family:'Cairo',sans-serif;letter-spacing:.1em;font-size:.6rem}
 .n-links{display:flex;gap:36px;list-style:none}
 .n-links a{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .25s}
+body.ar .n-links a{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.72rem;text-transform:none}
 .n-links a:hover{color:var(--yellow)}
-.n-order{padding:10px 24px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .2s;flex-shrink:0;white-space:nowrap}
+.n-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.n-order{padding:10px 20px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .2s;white-space:nowrap;display:inline-block}
+body.ar .n-order{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.7rem;text-transform:none}
 .n-order:hover{background:var(--warm)}
-
-/* Hamburger */
-.n-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-right:0}
-.n-burger span{display:block;width:22px;height:2px;background:var(--yellow);transition:all .3s}
+.lang-btn{padding:8px 14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.15em;cursor:pointer;transition:all .2s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+ 
+/* ── HAMBURGER ── */
+.n-burger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;min-width:32px;min-height:32px}
+.n-burger span{display:block;width:22px;height:2px;background:var(--yellow);transition:all .3s;transform-origin:center}
 .n-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.n-burger.open span:nth-child(2){opacity:0}
+.n-burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
 .n-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:199;background:rgba(15,15,14,.97);backdrop-filter:blur(12px);padding:0;border-bottom:1px solid rgba(240,200,50,.15);max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
-.mobile-menu.open{max-height:400px;padding:24px 0 32px}
-.mobile-menu ul{list-style:none;display:flex;flex-direction:column}
-.mobile-menu ul li a{display:block;padding:14px 28px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);transition:color .2s,padding-left .2s}
-.mobile-menu ul li a:hover{color:var(--yellow);padding-left:36px}
-.mobile-menu .m-order-btn{display:block;margin:20px 28px 0;padding:14px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;text-align:center}
-
+ 
+/* ── MOBILE MENU — fixed bug: use visibility+max-height not display:none ── */
+.mobile-menu{
+  position:fixed;top:61px;left:0;right:0;z-index:199;
+  background:rgba(13,12,11,.98);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(240,200,50,.2);
+  max-height:0;overflow:hidden;
+  transition:max-height .45s cubic-bezier(.4,0,.2,1);
+  visibility:hidden;
+}
+.mobile-menu.open{max-height:460px;visibility:visible}
+.mobile-menu-inner{padding:20px 0 28px}
+.mobile-menu ul{list-style:none}
+.mobile-menu ul li a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 28px;
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.65);text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  transition:color .2s,background .2s;
+}
+body.ar .mobile-menu ul li a{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.82rem;text-transform:none;flex-direction:row-reverse}
+.mobile-menu ul li a:after{content:'→';font-size:.7rem;color:rgba(255,255,255,.2);transition:color .2s,transform .2s}
+body.ar .mobile-menu ul li a:after{content:'←'}
+.mobile-menu ul li a:hover{color:var(--yellow);background:rgba(240,200,50,.04)}
+.mobile-menu ul li a:hover:after{color:var(--yellow);transform:translateX(4px)}
+.mm-bottom{padding:16px 28px 0;display:flex;flex-direction:column;gap:10px}
+.mm-order{display:block;padding:14px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;text-align:center;transition:background .2s}
+body.ar .mm-order{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.78rem;text-transform:none}
+.mm-order:hover{background:var(--warm)}
+.mm-lang{display:block;padding:12px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;text-align:center;cursor:pointer;background:transparent;transition:all .2s;width:100%}
+body.ar .mm-lang{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.75rem}
+.mm-lang:hover{border-color:var(--yellow);color:var(--yellow)}
+ 
 /* ── HERO ── */
 #hero{min-height:100svh;background:var(--dark);display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;padding-top:80px}
 .hero-left{padding:80px 60px 80px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+body.ar .hero-left{padding:80px 52px 80px 60px}
 .hero-right{position:relative;overflow:hidden}
 .wood-panel{position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(200,169,110,.04) 0px,transparent 1px,transparent 3px),repeating-linear-gradient(178deg,rgba(200,169,110,.06) 0px,transparent 2px,transparent 5px),linear-gradient(160deg,#2a2318 0%,#3a2f1e 40%,#1e1a12 100%)}
 .wood-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(240,200,50,.18) 0%,transparent 60%)}
@@ -53,38 +88,51 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .store-sign{background:linear-gradient(135deg,#c8a020,#f0c832,#c8a020);padding:32px 24px 20px;text-align:center}
 .store-sign h2{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.12em;color:var(--black);line-height:.9}
 .store-sign p{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(0,0,0,.55);margin-top:6px}
+body.ar .store-sign p{font-family:'Cairo',sans-serif;letter-spacing:.05em}
 .store-window{height:160px;background:linear-gradient(to bottom,rgba(240,200,50,.07),transparent);border-top:3px solid #444;display:flex;align-items:center;justify-content:center;gap:12px;padding:20px}
 .barista-dot{width:28px;height:60px;background:rgba(255,255,255,.06);border-radius:14px 14px 0 0}
 .hero-eyebrow{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--yellow);margin-bottom:20px;opacity:0;animation:fu 1s .2s forwards}
+body.ar .hero-eyebrow{font-family:'Cairo',sans-serif;letter-spacing:.1em;font-size:.7rem}
 .hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,9vw,8.5rem);line-height:.88;color:var(--off);margin-bottom:28px;opacity:0;animation:fu 1s .4s forwards}
+body.ar .hero-h1{font-family:'Cairo',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:1.1;font-weight:700}
 .hero-h1 span{color:var(--yellow)}
 .hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:1rem;color:var(--warm);line-height:1.8;max-width:340px;margin-bottom:40px;opacity:0;animation:fu 1s .6s forwards}
+body.ar .hero-sub{font-family:'Cairo',sans-serif;font-style:normal;font-size:.92rem;line-height:1.9}
 .hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fu 1s .8s forwards}
 .btn-primary{padding:14px 36px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .2s;display:inline-block;text-align:center}
+body.ar .btn-primary{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.78rem;text-transform:none}
 .btn-primary:hover{background:var(--warm)}
 .btn-ghost{padding:14px 36px;border:1px solid rgba(255,255,255,.2);color:var(--warm);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s;display:inline-block;text-align:center}
+body.ar .btn-ghost{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.78rem;text-transform:none}
 .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
 .hero-stats{position:absolute;bottom:40px;left:52px;display:flex;gap:40px;opacity:0;animation:fu 1s 1s forwards}
+body.ar .hero-stats{left:auto;right:52px}
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--yellow);line-height:1}
 .stat-label{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+body.ar .stat-label{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.6rem}
 @keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-
+ 
 /* ── TICKER ── */
 .ticker{background:var(--yellow);padding:13px 0;overflow:hidden}
-.ticker-track{display:flex;gap:0;animation:tick 22s linear infinite;white-space:nowrap}
-.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.15em;color:var(--black);padding:0 28px;display:flex;align-items:center;gap:20px}
+.ticker-track{display:flex;animation:tick 26s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.15em;color:var(--black);padding:0 28px;display:flex;align-items:center;gap:20px;flex-shrink:0}
+body.ar .ticker-item{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.88rem;font-weight:700}
 .ticker-item::after{content:'✦';font-size:.5rem}
 @keyframes tick{to{transform:translateX(-50%)}}
-
+ 
 /* ── SECTIONS ── */
 section{padding:100px 52px}
 .s-label{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
-
+body.ar .s-label{font-family:'Cairo',sans-serif;letter-spacing:.1em;font-size:.68rem}
+ 
 /* ── ABOUT ── */
 #about{background:var(--black);color:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 #about h2{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.15;margin-bottom:24px}
+body.ar #about h2{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,3rem)}
 #about h2 em{font-style:italic;color:var(--yellow)}
+body.ar #about h2 em{font-style:normal}
 #about p{font-size:.78rem;line-height:1.95;color:rgba(255,255,255,.5);margin-bottom:14px}
+body.ar #about p{font-family:'Cairo',sans-serif;font-size:.85rem}
 .about-right{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .a-card{padding:36px 28px;border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden;transition:border-color .3s}
 .a-card:hover{border-color:rgba(240,200,50,.3)}
@@ -92,15 +140,18 @@ section{padding:100px 52px}
 .a-n{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:var(--yellow);line-height:1}
 .a-card.accent .a-n{color:var(--black)}
 .a-l{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+body.ar .a-l{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.65rem}
 .a-card.accent .a-l{color:rgba(0,0,0,.55)}
-
+ 
 /* ── MENU ── */
 #menu{background:var(--off)}
 .menu-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:20px}
 #menu h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5.5rem);line-height:.88;color:var(--dark)}
+body.ar #menu h2{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.1}
 #menu h2 em{color:var(--wood);font-style:normal}
 .menu-tabs{display:flex;gap:0;border:1px solid rgba(0,0,0,.15)}
 .tab{padding:10px 28px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'DM Mono',monospace}
+body.ar .tab{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.78rem;text-transform:none}
 .tab.active{background:var(--yellow);color:#000;font-weight:700}
 .tab:hover:not(.active){background:rgba(0,0,0,.07);color:#000}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.08)}
@@ -112,29 +163,42 @@ section{padding:100px 52px}
 .m-img-placeholder{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#1c1a17,#2a2318)}
 .m-body{padding:28px 28px 32px}
 .m-tag{font-size:.52rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+body.ar .m-tag{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.62rem}
 .m-name{font-family:'DM Serif Display',serif;font-size:1.15rem;color:var(--dark);margin-bottom:8px}
+body.ar .m-name{font-family:'Cairo',sans-serif;font-weight:600;font-size:1rem}
 .m-desc{font-size:.7rem;line-height:1.75;color:var(--muted);margin-bottom:16px}
+body.ar .m-desc{font-family:'Cairo',sans-serif;font-size:.75rem;line-height:1.8}
 .m-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--wood)}
-
+body.ar .m-price{font-family:'Cairo',sans-serif;font-weight:700;font-size:1.15rem}
+ 
 /* ── ROASTERS ── */
 #roasters{background:var(--dark);color:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 #roasters h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.2;margin-bottom:24px}
+body.ar #roasters h2{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem)}
 #roasters h2 em{color:var(--yellow)}
+body.ar #roasters h2 em{font-style:normal}
 #roasters p{font-size:.78rem;line-height:1.9;color:rgba(255,255,255,.5);margin-bottom:14px}
+body.ar #roasters p{font-family:'Cairo',sans-serif;font-size:.85rem}
 .bean-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .bean-card{padding:24px 20px;border:1px solid rgba(255,255,255,.07);transition:border-color .3s}
 .bean-card:hover{border-color:rgba(240,200,50,.3)}
 .bean-origin{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--yellow)}
+body.ar .bean-origin{font-family:'Cairo',sans-serif;font-weight:700;font-size:1.1rem}
 .bean-note{font-size:.62rem;line-height:1.6;color:rgba(255,255,255,.4);margin-top:4px}
-
+body.ar .bean-note{font-family:'Cairo',sans-serif;font-size:.7rem}
+ 
 /* ── VISIT ── */
 #visit{background:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px}
 #visit h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,4.5rem);line-height:.9;margin-bottom:44px;color:var(--dark)}
+body.ar #visit h2{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}
 .v-block{margin-bottom:32px}
 .v-block h4{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
+body.ar .v-block h4{font-family:'Cairo',sans-serif;letter-spacing:.08em;font-size:.7rem}
 .v-block p{font-size:.78rem;line-height:1.85;color:var(--muted)}
+body.ar .v-block p{font-family:'Cairo',sans-serif;font-size:.85rem}
 .v-block strong{color:var(--dark)}
 .v-block a{color:var(--wood);text-decoration:none;font-size:.75rem;border-bottom:1px solid rgba(200,169,110,.3);transition:color .2s}
+body.ar .v-block a{font-family:'Cairo',sans-serif;font-size:.82rem}
 .v-block a:hover{color:var(--dark)}
 .map-box{background:var(--dark);position:relative;overflow:hidden;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px;text-align:center;padding:40px}
 .map-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(200,169,110,.03) 0px,transparent 1px,transparent 40px),repeating-linear-gradient(0deg,rgba(200,169,110,.03) 0px,transparent 1px,transparent 40px)}
@@ -143,165 +207,181 @@ section{padding:100px 52px}
 .map-pin-icon{font-size:2.8rem;margin-bottom:16px;display:block;animation:bob 3s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .map-addr{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--warm);margin-bottom:8px}
+body.ar .map-addr{font-family:'Cairo',sans-serif;font-weight:600}
 .map-sub{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+body.ar .map-sub{font-family:'Cairo',sans-serif;letter-spacing:.08em}
 .map-cta{display:inline-block;margin-top:24px;padding:12px 28px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+body.ar .map-cta{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:.75rem;text-transform:none}
 .map-cta:hover{background:var(--warm)}
-
+ 
 /* ── FOOTER ── */
 footer{background:var(--black);padding:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;border-top:1px solid rgba(240,200,50,.1)}
 .f-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.12em;color:var(--off)}
+body.ar .f-logo{font-family:'Cairo',sans-serif;font-weight:700;letter-spacing:0;font-size:1.4rem}
 .f-logo span{color:var(--yellow)}
 .f-logo small{display:block;font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+body.ar .f-logo small{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.6rem}
 .f-center{text-align:center}
 .f-copy{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.2)}
+body.ar .f-copy{font-family:'Cairo',sans-serif;letter-spacing:.05em;font-size:.65rem;text-transform:none}
 .f-social{display:flex;gap:12px;justify-content:flex-end}
 .f-social a{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:rgba(255,255,255,.3);text-decoration:none;transition:all .25s}
 .f-social a:hover{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
 hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
-
-/* ════════════════════════════════
-   RESPONSIVE — TABLET (≤ 900px)
-════════════════════════════════ */
+ 
+/* ════════════════════════
+   TABLET ≤ 900px
+════════════════════════ */
 @media(max-width:900px){
-  nav{padding:14px 24px}
+  nav{padding:14px 20px}
   .n-links{display:none}
   .n-order{display:none}
+  .lang-btn{display:none}
   .n-burger{display:flex}
-
-  #hero{grid-template-columns:1fr;min-height:auto;padding-top:68px}
+ 
+  #hero{grid-template-columns:1fr;min-height:auto;padding-top:65px}
   .hero-right{height:280px}
-  .hero-left{padding:48px 24px 180px}
+  .hero-left{padding:48px 24px 190px}
+  body.ar .hero-left{padding:48px 24px 190px}
   .hero-stats{left:24px;bottom:20px;gap:24px}
+  body.ar .hero-stats{right:24px;left:auto}
   .stat-num{font-size:1.7rem}
-
+ 
   #about{grid-template-columns:1fr;gap:40px;padding:60px 24px}
-  .about-right{grid-template-columns:1fr 1fr}
-
   section{padding:60px 24px}
-
   .menu-grid{grid-template-columns:repeat(2,1fr)}
-
   #roasters{grid-template-columns:1fr;gap:40px;padding:60px 24px}
-  .bean-grid{grid-template-columns:repeat(2,1fr)}
-
   #visit{grid-template-columns:1fr;gap:0;padding:60px 24px}
   .map-box{min-height:320px;margin-top:40px}
-
   footer{grid-template-columns:1fr 1fr;padding:40px 24px;row-gap:24px}
   .f-center{grid-column:span 2;order:3}
-  .f-social{justify-content:flex-end}
-
   hr{margin:0 24px}
 }
-
-/* ════════════════════════════════
-   RESPONSIVE — MOBILE (≤ 600px)
-════════════════════════════════ */
+ 
+/* ════════════════════════
+   MOBILE ≤ 600px
+════════════════════════ */
 @media(max-width:600px){
-  nav{padding:12px 18px}
-  .n-logo{font-size:1.1rem}
-
-  #hero{grid-template-columns:1fr;padding-top:60px}
-  .hero-right{height:220px}
-  .store-frame{width:72%}
-  .store-sign h2{font-size:1.8rem}
-  .hero-left{padding:36px 18px 160px}
-  .hero-h1{font-size:clamp(3.8rem,16vw,5.5rem)}
-  .hero-sub{font-size:.9rem;max-width:100%}
+  nav{padding:12px 16px}
+  .n-logo{font-size:1.05rem}
+  body.ar .n-logo{font-size:.95rem}
+  .mobile-menu{top:57px}
+ 
+  #hero{padding-top:57px}
+  .hero-right{height:210px}
+  .store-frame{width:70%}
+  .store-sign h2{font-size:1.7rem}
+  .hero-left{padding:32px 18px 155px}
+  body.ar .hero-left{padding:32px 18px 155px}
+  .hero-h1{font-size:clamp(3.6rem,15vw,5.2rem)}
+  body.ar .hero-h1{font-size:clamp(2.4rem,10vw,3.8rem)}
+  .hero-sub{font-size:.88rem;max-width:100%}
   .hero-btns{flex-direction:column;gap:10px}
-  .btn-primary,.btn-ghost{padding:14px 24px;text-align:center;width:100%}
-  .hero-stats{left:18px;bottom:16px;gap:20px}
-  .stat-num{font-size:1.5rem}
-  .stat-label{font-size:.5rem}
-
-  .ticker-item{font-size:.82rem;padding:0 18px}
-
-  #about{padding:52px 18px;gap:36px}
-  #about h2{font-size:2rem}
+  .btn-primary,.btn-ghost{padding:14px 20px;text-align:center;width:100%}
+  .hero-stats{left:18px;bottom:14px;gap:18px}
+  body.ar .hero-stats{right:18px;left:auto}
+  .stat-num{font-size:1.45rem}
+  .stat-label{font-size:.48rem}
+ 
+  .ticker-item{font-size:.8rem;padding:0 16px}
+ 
+  #about{padding:48px 18px;gap:32px}
+  #about h2{font-size:1.9rem}
   .about-right{grid-template-columns:1fr 1fr;gap:10px}
-  .a-card{padding:24px 16px}
-  .a-n{font-size:2.4rem}
-
-  section#menu{padding:52px 18px}
-  .menu-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:32px}
+  .a-card{padding:22px 14px}
+  .a-n{font-size:2.2rem}
+ 
+  section#menu{padding:48px 18px}
+  .menu-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:28px}
   .menu-tabs{width:100%}
-  .tab{flex:1;padding:10px 12px;font-size:.6rem;letter-spacing:.12em}
+  .tab{flex:1;padding:10px 8px;font-size:.58rem;letter-spacing:.08em}
   .menu-grid{grid-template-columns:1fr 1fr;gap:1px}
-  .m-img{height:150px}
-  .m-body{padding:16px 14px 20px}
-  .m-name{font-size:1rem}
-  .m-desc{font-size:.65rem}
-
-  #roasters{padding:52px 18px;gap:36px}
-  #roasters h2{font-size:1.9rem}
+  .m-img{height:140px}
+  .m-body{padding:14px 12px 18px}
+  .m-name{font-size:.95rem}
+  .m-desc{font-size:.63rem}
+ 
+  #roasters{padding:48px 18px;gap:32px}
+  #roasters h2{font-size:1.8rem}
   .bean-grid{grid-template-columns:1fr 1fr;gap:8px}
-  .bean-card{padding:16px 14px}
-  .bean-origin{font-size:1.1rem}
-
-  #visit{padding:52px 18px}
-  #visit h2{font-size:2.6rem;margin-bottom:32px}
-  .map-box{min-height:280px;margin-top:32px}
-
-  footer{grid-template-columns:1fr;padding:32px 18px;gap:20px;text-align:center}
+  .bean-card{padding:14px 12px}
+  .bean-origin{font-size:1.05rem}
+ 
+  #visit{padding:48px 18px}
+  #visit h2{font-size:2.4rem;margin-bottom:28px}
+  .map-box{min-height:260px;margin-top:28px}
+ 
+  footer{grid-template-columns:1fr;padding:28px 18px;gap:18px;text-align:center}
   .f-center{grid-column:1;order:3}
   .f-social{justify-content:center}
-
   hr{margin:0 18px}
-  .mobile-menu{top:56px}
 }
-
-/* ── Very small screens (≤ 380px) ── */
+ 
 @media(max-width:380px){
   .menu-grid{grid-template-columns:1fr}
-  .m-img{height:180px}
+  .m-img{height:175px}
   .bean-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-
+ 
 <div class="cur" id="c"></div>
 <div class="cur-r" id="cr"></div>
-
-<nav>
-  <div class="n-logo">Kaffeine Republik<small>Coffee Roasters</small></div>
+ 
+<nav id="mainNav">
+  <a class="n-logo" href="#">
+    Kaffeine Republik
+    <small id="logoSub">Coffee Roasters</small>
+  </a>
   <ul class="n-links">
-    <li><a href="#about">Story</a></li>
-    <li><a href="#menu">Menu</a></li>
-    <li><a href="#roasters">Roasters</a></li>
-    <li><a href="#visit">Visit</a></li>
+    <li><a href="#about" data-en="Story" data-ar="قصتنا">Story</a></li>
+    <li><a href="#menu" data-en="Menu" data-ar="القائمة">Menu</a></li>
+    <li><a href="#roasters" data-en="Roasters" data-ar="المحمّص">Roasters</a></li>
+    <li><a href="#visit" data-en="Visit" data-ar="زورونا">Visit</a></li>
   </ul>
-  <a class="n-order" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat</a>
-  <button class="n-burger" id="burger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="n-right">
+    <a class="n-order" id="navOrder" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat</a>
+    <button class="lang-btn" id="langBtnDesktop" onclick="toggleLang()">عربي</button>
+    <button class="n-burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
-
+ 
 <div class="mobile-menu" id="mobileMenu">
-  <ul>
-    <li><a href="#about" class="mm-link">Story</a></li>
-    <li><a href="#menu" class="mm-link">Menu</a></li>
-    <li><a href="#roasters" class="mm-link">Roasters</a></li>
-    <li><a href="#visit" class="mm-link">Visit</a></li>
-  </ul>
-  <a class="m-order-btn" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat →</a>
+  <div class="mobile-menu-inner">
+    <ul>
+      <li><a href="#about" class="mm-link" data-en="Story" data-ar="قصتنا">Story</a></li>
+      <li><a href="#menu" class="mm-link" data-en="Menu" data-ar="القائمة">Menu</a></li>
+      <li><a href="#roasters" class="mm-link" data-en="Roasters" data-ar="المحمّص">Roasters</a></li>
+      <li><a href="#visit" class="mm-link" data-en="Visit" data-ar="زورونا">Visit</a></li>
+    </ul>
+    <div class="mm-bottom">
+      <a class="mm-order" id="mmOrder" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat</a>
+      <button class="mm-lang" onclick="toggleLang()">🌐 <span id="mmLangLabel">عربي</span></button>
+    </div>
+  </div>
 </div>
-
+ 
 <section id="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow">☕ Specialty Coffee · Zamalek, Cairo</p>
-    <h1 class="hero-h1">Kaffeine<br><span>Republik</span></h1>
-    <p class="hero-sub">A small shop with a serious obsession. We roast. We brew. We pour with precision.</p>
+    <p class="hero-eyebrow" id="heroEyebrow">☕ Specialty Coffee · Zamalek, Cairo</p>
+    <h1 class="hero-h1" id="heroH1">Kaffeine<br><span>Republik</span></h1>
+    <p class="hero-sub" id="heroSub">A small shop with a serious obsession. We roast. We brew. We pour with precision.</p>
     <div class="hero-btns">
-      <a class="btn-primary" href="#menu">See the Menu</a>
-      <a class="btn-ghost" href="#visit">Find Us</a>
+      <a class="btn-primary" href="#menu" id="heroBtnMenu">See the Menu</a>
+      <a class="btn-ghost" href="#visit" id="heroBtnVisit">Find Us</a>
     </div>
   </div>
   <div class="hero-right">
     <div class="wood-panel"></div>
     <div class="wood-glow"></div>
     <div class="store-frame">
-      <div class="store-sign"><h2>KAFFEINE<br>REPUBLIK</h2><p>Coffee Roasters</p></div>
+      <div class="store-sign">
+        <h2>KAFFEINE<br>REPUBLIK</h2>
+        <p id="storeSignSub">Coffee Roasters</p>
+      </div>
       <div class="store-window">
         <div class="barista-dot"></div>
         <div class="barista-dot" style="height:50px"></div>
@@ -310,150 +390,301 @@ hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
     </div>
   </div>
   <div class="hero-stats">
-    <div><div class="stat-num">100%</div><div class="stat-label">Specialty Grade</div></div>
-    <div><div class="stat-num">7AM</div><div class="stat-label">Opens Daily</div></div>
-    <div><div class="stat-num">∞</div><div class="stat-label">Good Vibes</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label" id="stat1">Specialty Grade</div></div>
+    <div><div class="stat-num">7AM</div><div class="stat-label" id="stat2">Opens Daily</div></div>
+    <div><div class="stat-num">∞</div><div class="stat-label" id="stat3">Good Vibes</div></div>
   </div>
 </section>
-
+ 
 <div class="ticker">
-  <div class="ticker-track">
+  <div class="ticker-track" id="tickerTrack">
     <span class="ticker-item">Single Origin Espresso</span><span class="ticker-item">Cold Brew</span><span class="ticker-item">Flat White</span><span class="ticker-item">Specialty Roasts</span><span class="ticker-item">Artisan Brownies</span><span class="ticker-item">Zamalek's Best</span><span class="ticker-item">Pour Over</span><span class="ticker-item">Pastries Daily</span><span class="ticker-item">Single Origin Espresso</span><span class="ticker-item">Cold Brew</span><span class="ticker-item">Flat White</span><span class="ticker-item">Specialty Roasts</span><span class="ticker-item">Artisan Brownies</span><span class="ticker-item">Zamalek's Best</span><span class="ticker-item">Pour Over</span><span class="ticker-item">Pastries Daily</span>
   </div>
 </div>
-
+ 
 <section id="about">
   <div>
-    <p class="s-label">Our Story</p>
-    <h2>Not just a coffee shop —<br><em>a Republik</em>.</h2>
-    <p>We're specialty coffee roasters tucked into a corner of Zamalek, Cairo. Our shop is raw, honest, and built for people who care about what's in their cup.</p>
-    <p>Every bean is sourced with intention. Every cup is pulled with care. Whether you're in for your morning ritual or an afternoon pour-over, you're welcome here.</p>
+    <p class="s-label" id="aboutLabel">Our Story</p>
+    <h2 id="aboutH2">Not just a coffee shop —<br><em>a Republik</em>.</h2>
+    <p id="aboutP1">We're specialty coffee roasters tucked into a corner of Zamalek, Cairo. Our shop is raw, honest, and built for people who care about what's in their cup.</p>
+    <p id="aboutP2">Every bean is sourced with intention. Every cup is pulled with care. Whether you're in for your morning ritual or an afternoon pour-over, you're welcome here.</p>
     <br>
-    <a class="btn-primary" href="#visit">Visit Us in Zamalek</a>
+    <a class="btn-primary" href="#visit" id="aboutBtn">Visit Us in Zamalek</a>
   </div>
   <div class="about-right">
-    <div class="a-card"><div class="a-n">6AM</div><div class="a-l">First roast<br>of the day</div></div>
-    <div class="a-card"><div class="a-n">4.8★</div><div class="a-l">Google<br>Rating</div></div>
-    <div class="a-card accent"><div class="a-n">100%</div><div class="a-l" style="font-size:.65rem">Specialty grade beans. Every single time.</div></div>
+    <div class="a-card"><div class="a-n">6AM</div><div class="a-l" id="ac1">First roast<br>of the day</div></div>
+    <div class="a-card"><div class="a-n">4.8★</div><div class="a-l" id="ac2">Google<br>Rating</div></div>
+    <div class="a-card accent"><div class="a-n">100%</div><div class="a-l" id="ac3" style="font-size:.65rem">Specialty grade beans. Every single time.</div></div>
   </div>
 </section>
-
+ 
 <section id="menu">
   <div class="menu-head">
     <div>
-      <p class="s-label">What We Brew</p>
-      <h2>The<br><em>MENU</em></h2>
+      <p class="s-label" id="menuLabel">What We Brew</p>
+      <h2 id="menuH2">The<br><em>MENU</em></h2>
     </div>
     <div class="menu-tabs">
-      <button class="tab active" onclick="switchTab(this,'coffee')">Coffee</button>
-      <button class="tab" onclick="switchTab(this,'food')">Food</button>
+      <button class="tab active" id="tabCoffee" onclick="switchTab(this,'coffee')">Coffee</button>
+      <button class="tab" id="tabFood" onclick="switchTab(this,'food')">Food</button>
     </div>
   </div>
   <div class="menu-grid" id="menuGrid"></div>
 </section>
-
+ 
 <hr>
-
+ 
 <section id="roasters">
   <div>
-    <p class="s-label">The Craft</p>
-    <h2>We don't just<br>serve coffee.<br>We <em>roast</em> it.</h2>
-    <p>Kaffeine Republik is a full coffee roastery. We source green beans from farms we trust, roast in-house in small batches, and brew to order every day.</p>
-    <p>Want to take a bag home? Our retail roasts are available in-store — ask your barista what's fresh today.</p>
+    <p class="s-label" id="roastersLabel">The Craft</p>
+    <h2 id="roastersH2">We don't just<br>serve coffee.<br>We <em>roast</em> it.</h2>
+    <p id="roastersP1">Kaffeine Republik is a full coffee roastery. We source green beans from farms we trust, roast in-house in small batches, and brew to order every day.</p>
+    <p id="roastersP2">Want to take a bag home? Our retail roasts are available in-store — ask your barista what's fresh today.</p>
   </div>
   <div class="bean-grid">
-    <div class="bean-card"><div class="bean-origin">Ethiopia</div><div class="bean-note">Bright · Floral · Blueberry finish</div></div>
-    <div class="bean-card"><div class="bean-origin">Colombia</div><div class="bean-note">Sweet · Caramel · Brown sugar</div></div>
-    <div class="bean-card"><div class="bean-origin">Brazil</div><div class="bean-note">Nutty · Chocolate · Low acidity</div></div>
-    <div class="bean-card"><div class="bean-origin">Yemen</div><div class="bean-note">Spiced · Wine-like · Dry process</div></div>
+    <div class="bean-card"><div class="bean-origin" id="b1n">Ethiopia</div><div class="bean-note" id="b1d">Bright · Floral · Blueberry finish</div></div>
+    <div class="bean-card"><div class="bean-origin" id="b2n">Colombia</div><div class="bean-note" id="b2d">Sweet · Caramel · Brown sugar</div></div>
+    <div class="bean-card"><div class="bean-origin" id="b3n">Brazil</div><div class="bean-note" id="b3d">Nutty · Chocolate · Low acidity</div></div>
+    <div class="bean-card"><div class="bean-origin" id="b4n">Yemen</div><div class="bean-note" id="b4d">Spiced · Wine-like · Dry process</div></div>
   </div>
 </section>
-
+ 
 <section id="visit">
   <div>
-    <p class="s-label">Come See Us</p>
-    <h2>Find Your<br>Republik</h2>
-    <div class="v-block"><h4>Address</h4><p><strong>12 Sharia Brazil, Mohamed Mazhar</strong><br>Zamalek, Cairo Governorate</p></div>
-    <div class="v-block"><h4>Hours</h4><p><strong>Daily</strong> — 7:00 AM to 9:00 PM</p></div>
-    <div class="v-block"><h4>Phone</h4><p><a href="tel:+201070222514">010 7022 2514</a></p></div>
-    <div class="v-block"><h4>Order Delivery</h4><p><a href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat →</a></p></div>
-    <div class="v-block"><h4>Follow Us</h4><p><a href="https://instagram.com/kaffeinerepublik" target="_blank">@kaffeinerepublik on Instagram →</a></p></div>
+    <p class="s-label" id="visitLabel">Come See Us</p>
+    <h2 id="visitH2">Find Your<br>Republik</h2>
+    <div class="v-block"><h4 id="vAddr">Address</h4><p><strong>12 Sharia Brazil, Mohamed Mazhar</strong><br><span id="vAddrSub">Zamalek, Cairo Governorate</span></p></div>
+    <div class="v-block"><h4 id="vHours">Hours</h4><p><strong id="vHoursDay">Daily</strong> — 7:00 AM to 9:00 PM</p></div>
+    <div class="v-block"><h4 id="vPhone">Phone</h4><p><a href="tel:+201070222514">010 7022 2514</a></p></div>
+    <div class="v-block"><h4 id="vDelivery">Order Delivery</h4><p><a href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank" id="vTalabat">Order on Talabat →</a></p></div>
+    <div class="v-block"><h4 id="vFollow">Follow Us</h4><p><a href="https://instagram.com/kaffeinerepublik" target="_blank">@kaffeinerepublik on Instagram →</a></p></div>
   </div>
   <div class="map-box">
     <div class="map-glow"></div>
     <div class="map-pin-wrap">
       <span class="map-pin-icon">📍</span>
-      <p class="map-addr">12 Sharia Brazil, Zamalek</p>
-      <p class="map-sub">Cairo, Egypt</p>
-      <a class="map-cta" href="https://maps.app.goo.gl/E38Z9P8upDvQuLGu9" target="_blank">Open in Google Maps</a>
+      <p class="map-addr" id="mapAddr">12 Sharia Brazil, Zamalek</p>
+      <p class="map-sub" id="mapSub">Cairo, Egypt</p>
+      <a class="map-cta" href="https://maps.app.goo.gl/E38Z9P8upDvQuLGu9" target="_blank" id="mapCta">Open in Google Maps</a>
     </div>
   </div>
 </section>
-
+ 
 <footer>
-  <div class="f-logo">Kaffeine <span>Republik</span><small>Coffee Roasters · Zamalek, Cairo</small></div>
-  <div class="f-center"><p class="f-copy">© 2025 Kaffeine Republik. All rights reserved.</p></div>
+  <div class="f-logo">Kaffeine <span>Republik</span><small id="fSub">Coffee Roasters · Zamalek, Cairo</small></div>
+  <div class="f-center"><p class="f-copy" id="fCopy">© 2025 Kaffeine Republik. All rights reserved.</p></div>
   <div class="f-social">
     <a href="https://instagram.com/kaffeinerepublik" target="_blank">ig</a>
     <a href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">🛵</a>
     <a href="https://maps.app.goo.gl/E38Z9P8upDvQuLGu9" target="_blank">📍</a>
   </div>
 </footer>
-
+ 
 <script>
-const c=document.getElementById('c'),cr=document.getElementById('cr');
-if(c&&cr){
+/* ════════════════════════════
+   CURSOR
+════════════════════════════ */
+const curDot=document.getElementById('c'),curRing=document.getElementById('cr');
+if(window.matchMedia('(pointer:fine)').matches&&curDot&&curRing){
   let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
-  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;curDot.style.left=mx+'px';curDot.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curRing.style.left=rx+'px';curRing.style.top=ry+'px';requestAnimationFrame(loop);})();
   document.querySelectorAll('a,button,.m-item').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{c.style.transform='translate(-50%,-50%) scale(2.5)';cr.style.transform='translate(-50%,-50%) scale(1.5)';});
-    el.addEventListener('mouseleave',()=>{c.style.transform='translate(-50%,-50%) scale(1)';cr.style.transform='translate(-50%,-50%) scale(1)';});
+    el.addEventListener('mouseenter',()=>{curDot.style.transform='translate(-50%,-50%) scale(2.5)';curRing.style.transform='translate(-50%,-50%) scale(1.5)';});
+    el.addEventListener('mouseleave',()=>{curDot.style.transform='translate(-50%,-50%) scale(1)';curRing.style.transform='translate(-50%,-50%) scale(1)';});
   });
 }
-
+ 
+/* ════════════════════════════
+   MOBILE MENU
+════════════════════════════ */
 const burger=document.getElementById('burger');
 const mobileMenu=document.getElementById('mobileMenu');
-burger.addEventListener('click',()=>{
-  burger.classList.toggle('open');
-  mobileMenu.classList.toggle('open');
+const mainNav=document.getElementById('mainNav');
+ 
+burger.addEventListener('click',e=>{
+  e.stopPropagation();
+  const isOpen=mobileMenu.classList.toggle('open');
+  burger.classList.toggle('open',isOpen);
 });
+ 
 document.querySelectorAll('.mm-link').forEach(link=>{
   link.addEventListener('click',()=>{
-    burger.classList.remove('open');
     mobileMenu.classList.remove('open');
+    burger.classList.remove('open');
   });
 });
+ 
 document.addEventListener('click',e=>{
-  if(!nav.contains(e.target)&&!mobileMenu.contains(e.target)){
-    burger.classList.remove('open');
+  if(!mainNav.contains(e.target)&&!mobileMenu.contains(e.target)){
     mobileMenu.classList.remove('open');
+    burger.classList.remove('open');
   }
 });
-const nav=document.querySelector('nav');
-
-const menus={
-  coffee:[
-    {tag:'Espresso',name:'Double Espresso',desc:'House-roasted blend. Bold, syrupy, with a dark chocolate finish.',price:'45 EGP',img:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Flat White',desc:'Double ristretto with silky microfoam. Clean and precise.',price:'75 EGP',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Cappuccino',desc:'Equal parts espresso, steamed milk, and velvety foam.',price:'70 EGP',img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Cortado',desc:'Espresso cut with warm milk. Small, strong, no fuss.',price:'65 EGP',img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80'},
-    {tag:'Specialty',name:'Pour Over',desc:"Single origin, brewed to order. Ask your barista what's on rotation.",price:'85 EGP',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'},
-    {tag:'Cold',name:'24hr Cold Brew',desc:'Steeped overnight. Impossibly smooth, naturally sweet.',price:'80 EGP',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'},
-  ],
-  food:[
-    {tag:'Pastry',name:'Chocolate Brownie',desc:'Smooth and chocolaty. A house favorite in every review.',price:'65 EGP',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80'},
-    {tag:'Pastry',name:'Butter Croissant',desc:'Freshly baked, laminated, golden. As it should be.',price:'55 EGP',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'},
-    {tag:'Pastry',name:'Almond Croissant',desc:'Twice-baked with frangipane cream and toasted almonds.',price:'75 EGP',img:'https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=80'},
-    {tag:'Bites',name:'Smoked Salmon Croissant',desc:'Flaky croissant, cream cheese, smoked salmon, dill.',price:'125 EGP',img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80'},
-    {tag:'Bites',name:'Cheese & Egg Toast',desc:'Thick sourdough, soft scrambled egg, aged cheddar, chilli flakes.',price:'95 EGP',img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80'},
-    {tag:'Retail',name:'Bean Bag — 250g',desc:'Take home a freshly roasted bag. Ask which origin is on today.',price:'320 EGP',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80'},
-  ]
+ 
+/* ════════════════════════════
+   TRANSLATIONS
+════════════════════════════ */
+const T={
+  en:{
+    logoSub:'Coffee Roasters',
+    navOrder:'Order on Talabat',
+    langBtn:'عربي',
+    mmLang:'عربي',
+    heroEyebrow:'☕ Specialty Coffee · Zamalek, Cairo',
+    heroH1:'Kaffeine<br><span>Republik</span>',
+    heroSub:'A small shop with a serious obsession. We roast. We brew. We pour with precision.',
+    heroBtnMenu:'See the Menu',
+    heroBtnVisit:'Find Us',
+    storeSignSub:'Coffee Roasters',
+    stat1:'Specialty Grade',stat2:'Opens Daily',stat3:'Good Vibes',
+    aboutLabel:'Our Story',
+    aboutH2:'Not just a coffee shop —<br><em>a Republik</em>.',
+    aboutP1:"We're specialty coffee roasters tucked into a corner of Zamalek, Cairo. Our shop is raw, honest, and built for people who care about what's in their cup.",
+    aboutP2:"Every bean is sourced with intention. Every cup is pulled with care. Whether you're in for your morning ritual or an afternoon pour-over, you're welcome here.",
+    aboutBtn:'Visit Us in Zamalek',
+    ac1:'First roast<br>of the day',ac2:'Google<br>Rating',ac3:'Specialty grade beans. Every single time.',
+    menuLabel:'What We Brew',menuH2:'The<br><em>MENU</em>',
+    tabCoffee:'Coffee',tabFood:'Food',
+    roastersLabel:'The Craft',
+    roastersH2:"We don't just<br>serve coffee.<br>We <em>roast</em> it.",
+    roastersP1:'Kaffeine Republik is a full coffee roastery. We source green beans from farms we trust, roast in-house in small batches, and brew to order every day.',
+    roastersP2:"Want to take a bag home? Our retail roasts are available in-store — ask your barista what's fresh today.",
+    b1n:'Ethiopia',b1d:'Bright · Floral · Blueberry finish',
+    b2n:'Colombia',b2d:'Sweet · Caramel · Brown sugar',
+    b3n:'Brazil',b3d:'Nutty · Chocolate · Low acidity',
+    b4n:'Yemen',b4d:'Spiced · Wine-like · Dry process',
+    visitLabel:'Come See Us',visitH2:'Find Your<br>Republik',
+    vAddr:'Address',vAddrSub:'Zamalek, Cairo Governorate',
+    vHours:'Hours',vHoursDay:'Daily',
+    vPhone:'Phone',vDelivery:'Order Delivery',vTalabat:'Order on Talabat →',
+    vFollow:'Follow Us',
+    mapAddr:'12 Sharia Brazil, Zamalek',mapSub:'Cairo, Egypt',mapCta:'Open in Google Maps',
+    fSub:'Coffee Roasters · Zamalek, Cairo',
+    fCopy:'© 2025 Kaffeine Republik. All rights reserved.',
+    ticker:['Single Origin Espresso','Cold Brew','Flat White','Specialty Roasts','Artisan Brownies',"Zamalek's Best",'Pour Over','Pastries Daily'],
+  },
+  ar:{
+    logoSub:'محمّصو القهوة',
+    navOrder:'اطلب من طلبات',
+    langBtn:'English',
+    mmLang:'English',
+    heroEyebrow:'☕ قهوة متخصصة · الزمالك، القاهرة',
+    heroH1:'كافيين<br><span>ريبابليك</span>',
+    heroSub:'محل صغير بهوس حقيقي. نحمّص. نحضّر. نصبّ بدقة.',
+    heroBtnMenu:'شوف القائمة',
+    heroBtnVisit:'ابحث عنا',
+    storeSignSub:'محمّصو القهوة',
+    stat1:'درجة ممتازة',stat2:'يفتح الساعة ٧',stat3:'أجواء لا تُقاوم',
+    aboutLabel:'قصتنا',
+    aboutH2:'مش مجرد كافيه —<br><em>ده ريبابليك</em>.',
+    aboutP1:'إحنا محمّصو قهوة متخصصة في ركن من أركان الزمالك، القاهرة. محلنا صريح وبنيناه للناس اللي بتاهتم بيه اللي في كوباياها.',
+    aboutP2:'كل حبة بن اخترناها بعناية. كل كوباية اتحضرت باهتمام. سواء جيت لأول القهوة الصبحاوية أو بور أوفر بعد الضهر، أهلاً وسهلاً.',
+    aboutBtn:'زورونا في الزمالك',
+    ac1:'أول تحميص<br>في اليوم',ac2:'تقييم<br>جوجل',ac3:'حبوب بن ممتازة. في كل مرة بدون استثناء.',
+    menuLabel:'اللي بنحضره',menuH2:'ال<br><em>قائمة</em>',
+    tabCoffee:'قهوة',tabFood:'أكل',
+    roastersLabel:'الصنعة',
+    roastersH2:'إحنا مش بس<br>بنقدم قهوة.<br>إحنا <em>بنحمّصها</em>.',
+    roastersP1:'كافيين ريبابليك محمّصة قهوة كاملة. بنجيب حبوب البن الخضرا من مزارع موثوقة، بنحمّص في المحل بكميات صغيرة، وبنحضر على الطلب كل يوم.',
+    roastersP2:'عايز تاخد كيس معاك؟ تحميصنا الطازج متاح في المحل — اسأل الباريستا إيه الموجود النهارده.',
+    b1n:'إثيوبيا',b1d:'حيوي · زهري · لمسة توت',
+    b2n:'كولومبيا',b2d:'حلو · كراميل · سكر بني',
+    b3n:'البرازيل',b3d:'مكسرات · شوكولاتة · حموضة خفيفة',
+    b4n:'اليمن',b4d:'تواببل · نبيذي · معالجة جافة',
+    visitLabel:'تعالوا شوفونا',visitH2:'لاقي<br>ريبابليكك',
+    vAddr:'العنوان',vAddrSub:'الزمالك، محافظة القاهرة',
+    vHours:'المواعيد',vHoursDay:'يومياً',
+    vPhone:'التليفون',vDelivery:'اطلب توصيل',vTalabat:'اطلب من طلبات ←',
+    vFollow:'تابعونا',
+    mapAddr:'١٢ شارع البرازيل، الزمالك',mapSub:'القاهرة، مصر',mapCta:'افتح في خرائط جوجل',
+    fSub:'محمّصو القهوة · الزمالك، القاهرة',
+    fCopy:'© ٢٠٢٥ كافيين ريبابليك. جميع الحقوق محفوظة.',
+    ticker:['إسبريسو مفرد','كولد برو','فلات وايت','تحميص متخصص','براونيز حرفية','أفضل في الزمالك','بور أوفر','معجنات يومية'],
+  }
 };
-
+ 
+const menus={
+  en:{
+    coffee:[
+      {tag:'Espresso',name:'Double Espresso',desc:'House-roasted blend. Bold, syrupy, with a dark chocolate finish.',price:'45 EGP',img:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80'},
+      {tag:'Espresso Bar',name:'Flat White',desc:'Double ristretto with silky microfoam. Clean and precise.',price:'75 EGP',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80'},
+      {tag:'Espresso Bar',name:'Cappuccino',desc:'Equal parts espresso, steamed milk, and velvety foam.',price:'70 EGP',img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80'},
+      {tag:'Espresso Bar',name:'Cortado',desc:'Espresso cut with warm milk. Small, strong, no fuss.',price:'65 EGP',img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80'},
+      {tag:'Specialty',name:'Pour Over',desc:"Single origin, brewed to order. Ask your barista what's on rotation.",price:'85 EGP',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'},
+      {tag:'Cold',name:'24hr Cold Brew',desc:'Steeped overnight. Impossibly smooth, naturally sweet.',price:'80 EGP',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'},
+    ],
+    food:[
+      {tag:'Pastry',name:'Chocolate Brownie',desc:'Smooth and chocolaty. A house favorite in every review.',price:'65 EGP',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80'},
+      {tag:'Pastry',name:'Butter Croissant',desc:'Freshly baked, laminated, golden. As it should be.',price:'55 EGP',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'},
+      {tag:'Pastry',name:'Almond Croissant',desc:'Twice-baked with frangipane cream and toasted almonds.',price:'75 EGP',img:'https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=80'},
+      {tag:'Bites',name:'Smoked Salmon Croissant',desc:'Flaky croissant, cream cheese, smoked salmon, dill.',price:'125 EGP',img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80'},
+      {tag:'Bites',name:'Cheese & Egg Toast',desc:'Thick sourdough, soft scrambled egg, aged cheddar, chilli flakes.',price:'95 EGP',img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80'},
+      {tag:'Retail',name:'Bean Bag — 250g',desc:'Take home a freshly roasted bag. Ask which origin is on today.',price:'320 EGP',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80'},
+    ]
+  },
+  ar:{
+    coffee:[
+      {tag:'إسبريسو',name:'دبل إسبريسو',desc:'مزيج من تحميصنا. قوي، ثقيل، بلمسة شوكولاتة داكنة.',price:'٤٥ جنيه',img:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80'},
+      {tag:'بار الإسبريسو',name:'فلات وايت',desc:'ريستريتو مضاعف مع ميكروفوم ناعم. نظيف ودقيق.',price:'٧٥ جنيه',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80'},
+      {tag:'بار الإسبريسو',name:'كابتشينو',desc:'إسبريسو وحليب مبخر ورغوة كريمية بنسب متساوية.',price:'٧٠ جنيه',img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80'},
+      {tag:'بار الإسبريسو',name:'كورتادو',desc:'إسبريسو مع حليب دافئ. صغير وقوي وبدون تعقيد.',price:'٦٥ جنيه',img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80'},
+      {tag:'متخصصة',name:'بور أوفر',desc:'مفرد المصدر، محضّر عند الطلب. اسأل الباريستا.',price:'٨٥ جنيه',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'},
+      {tag:'بارد',name:'كولد برو ٢٤ ساعة',desc:'نقّع طول الليل. ناعم بشكل مستحيل وحلو طبيعي.',price:'٨٠ جنيه',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'},
+    ],
+    food:[
+      {tag:'معجنات',name:'براوني الشوكولاتة',desc:'ناعم وشوكولاتي. المفضل لدى الجميع.',price:'٦٥ جنيه',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80'},
+      {tag:'معجنات',name:'كرواسون بالزبدة',desc:'طازج ومطبقات وذهبي. زي ما المفروض.',price:'٥٥ جنيه',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'},
+      {tag:'معجنات',name:'كرواسون باللوز',desc:'محمّص مرتين مع كريمة فرانجيبان ولوز محمّص.',price:'٧٥ جنيه',img:'https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=80'},
+      {tag:'لقيمات',name:'كرواسون السلمون المدخن',desc:'كرواسون هش مع جبنة كريمية وسلمون مدخن.',price:'١٢٥ جنيه',img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80'},
+      {tag:'لقيمات',name:'توست الجبنة والبيض',desc:'عيش سميك مع بيض مخفوق وجبنة شيدر.',price:'٩٥ جنيه',img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80'},
+      {tag:'بيع بالتجزئة',name:'كيس بن ٢٥٠ جم',desc:'خد معاك كيس تحميص طازج. اسأل الباريستا.',price:'٣٢٠ جنيه',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80'},
+    ]
+  }
+};
+ 
+let currentLang='en';
+let currentCat='coffee';
+ 
+function setLang(lang){
+  currentLang=lang;
+  const t=T[lang];
+  const isAr=lang==='ar';
+ 
+  document.documentElement.lang=lang;
+  document.documentElement.dir=isAr?'rtl':'ltr';
+  document.body.classList.toggle('ar',isAr);
+ 
+  // Update all text nodes
+  const ids=Object.keys(t).filter(k=>k!=='ticker');
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=t[id];
+  });
+ 
+  // Nav links
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.textContent=isAr?el.dataset.ar:el.dataset.en;
+  });
+ 
+  // Ticker
+  const track=document.getElementById('tickerTrack');
+  const items=[...t.ticker,...t.ticker];
+  track.innerHTML=items.map(i=>`<span class="ticker-item">${i}</span>`).join('');
+ 
+  // Re-render menu
+  renderMenu(currentCat);
+}
+ 
+function toggleLang(){
+  setLang(currentLang==='en'?'ar':'en');
+}
+ 
 function renderMenu(cat){
+  currentCat=cat;
+  const data=menus[currentLang][cat];
   const g=document.getElementById('menuGrid');
-  g.innerHTML=menus[cat].map(i=>`
+  g.innerHTML=data.map(i=>`
     <div class="m-item">
       <img class="m-img" src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="m-img-placeholder" style="display:none">☕</div>
@@ -467,19 +698,21 @@ function renderMenu(cat){
   `).join('');
   g.querySelectorAll('.m-item').forEach((el,i)=>{
     el.style.opacity='0';el.style.transform='translateY(16px)';
-    el.style.transition=`opacity .45s ${i*.06}s ease,transform .45s ${i*.06}s ease`;
-    setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},50);
+    el.style.transition=`opacity .4s ${i*.05}s ease,transform .4s ${i*.05}s ease`;
+    setTimeout(()=>{el.style.opacity='1';el.style.transform='translateY(0)';},30);
   });
 }
-
+ 
 function switchTab(btn,cat){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   btn.classList.add('active');
   renderMenu(cat);
 }
-
+ 
+// Init
 renderMenu('coffee');
-
+ 
+// Scroll reveal
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
 },{threshold:.08});
@@ -490,3 +723,4 @@ document.querySelectorAll('.a-card,.v-block,.bean-card').forEach(el=>{
 </script>
 </body>
 </html>
+ 
