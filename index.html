@@ -1,19 +1,50 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaffeine Republik — Coffee Roasters</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--black:#0f0f0e;--dark:#1c1a17;--wood:#c8a96e;--yellow:#f0c832;--warm:#e8d5a0;--off:#f7f2e8;--grey:#3a3730;--muted:#7a7060}
-body{background:var(--off);color:var(--dark);font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none}
-.cur{width:10px;height:10px;background:var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s}
-.cur-r{width:32px;height:32px;border:1.5px solid var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s cubic-bezier(.23,1,.32,1)}
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:20px 52px;background:rgba(15,15,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,200,50,.12)}
-.n-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.18em;color:var(--yellow)}
+html{scroll-behavior:smooth}
+body{background:var(--off);color:var(--dark);font-family:'DM Mono',monospace;overflow-x:hidden}
+
+/* ── CURSOR (desktop only) ── */
+.cur,.cur-r{display:none}
+@media(pointer:fine){
+  body{cursor:none}
+  .cur{display:block;width:10px;height:10px;background:var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s}
+  .cur-r{display:block;width:32px;height:32px;border:1.5px solid var(--yellow);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s cubic-bezier(.23,1,.32,1)}
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 52px;background:rgba(15,15,14,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(240,200,50,.12);gap:12px}
+.n-logo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.18em;color:var(--yellow);flex-shrink:0}
 .n-logo small{color:var(--warm);font-size:.55rem;letter-spacing:.35em;display:block;margin-top:-4px}
 .n-links{display:flex;gap:36px;list-style:none}
 .n-links a{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5);text-decoration:none;transition:color .25s}
 .n-links a:hover{color:var(--yellow)}
-.n-order{padding:10px 24px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .2s}
+.n-order{padding:10px 24px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .2s;flex-shrink:0;white-space:nowrap}
 .n-order:hover{background:var(--warm)}
-#hero{min-height:100vh;background:var(--dark);display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;padding-top:80px}
+
+/* Hamburger */
+.n-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-right:0}
+.n-burger span{display:block;width:22px;height:2px;background:var(--yellow);transition:all .3s}
+.n-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.n-burger.open span:nth-child(2){opacity:0}
+.n-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:199;background:rgba(15,15,14,.97);backdrop-filter:blur(12px);padding:0;border-bottom:1px solid rgba(240,200,50,.15);max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease}
+.mobile-menu.open{max-height:400px;padding:24px 0 32px}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column}
+.mobile-menu ul li a{display:block;padding:14px 28px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);transition:color .2s,padding-left .2s}
+.mobile-menu ul li a:hover{color:var(--yellow);padding-left:36px}
+.mobile-menu .m-order-btn{display:block;margin:20px 28px 0;padding:14px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;text-align:center}
+
+/* ── HERO ── */
+#hero{min-height:100svh;background:var(--dark);display:grid;grid-template-columns:55% 45%;position:relative;overflow:hidden;padding-top:80px}
 .hero-left{padding:80px 60px 80px 52px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
 .hero-right{position:relative;overflow:hidden}
 .wood-panel{position:absolute;inset:0;background:repeating-linear-gradient(92deg,rgba(200,169,110,.04) 0px,transparent 1px,transparent 3px),repeating-linear-gradient(178deg,rgba(200,169,110,.06) 0px,transparent 2px,transparent 5px),linear-gradient(160deg,#2a2318 0%,#3a2f1e 40%,#1e1a12 100%)}
@@ -29,21 +60,27 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-h1 span{color:var(--yellow)}
 .hero-sub{font-family:'DM Serif Display',serif;font-style:italic;font-size:1rem;color:var(--warm);line-height:1.8;max-width:340px;margin-bottom:40px;opacity:0;animation:fu 1s .6s forwards}
 .hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fu 1s .8s forwards}
-.btn-primary{padding:14px 36px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-primary{padding:14px 36px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:background .2s;display:inline-block;text-align:center}
 .btn-primary:hover{background:var(--warm)}
-.btn-ghost{padding:14px 36px;border:1px solid rgba(255,255,255,.2);color:var(--warm);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s}
+.btn-ghost{padding:14px 36px;border:1px solid rgba(255,255,255,.2);color:var(--warm);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s;display:inline-block;text-align:center}
 .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
 .hero-stats{position:absolute;bottom:40px;left:52px;display:flex;gap:40px;opacity:0;animation:fu 1s 1s forwards}
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--yellow);line-height:1}
 .stat-label{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
 @keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TICKER ── */
 .ticker{background:var(--yellow);padding:13px 0;overflow:hidden}
 .ticker-track{display:flex;gap:0;animation:tick 22s linear infinite;white-space:nowrap}
 .ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.15em;color:var(--black);padding:0 28px;display:flex;align-items:center;gap:20px}
 .ticker-item::after{content:'✦';font-size:.5rem}
 @keyframes tick{to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
 section{padding:100px 52px}
 .s-label{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
+
+/* ── ABOUT ── */
 #about{background:var(--black);color:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 #about h2{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.15;margin-bottom:24px}
 #about h2 em{font-style:italic;color:var(--yellow)}
@@ -57,21 +94,16 @@ section{padding:100px 52px}
 .a-l{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .a-card.accent .a-l{color:rgba(0,0,0,.55)}
 
-/* ── MENU SECTION ── */
+/* ── MENU ── */
 #menu{background:var(--off)}
-.menu-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.menu-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:20px}
 #menu h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,6vw,5.5rem);line-height:.88;color:var(--dark)}
 #menu h2 em{color:var(--wood);font-style:normal}
-
-/* TABS — now with black text when active/hover */
 .menu-tabs{display:flex;gap:0;border:1px solid rgba(0,0,0,.15)}
 .tab{padding:10px 28px;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;cursor:pointer;color:var(--muted);transition:all .2s;font-family:'DM Mono',monospace}
-.tab.active{background:var(--dark);color:#000000;font-weight:700;background:var(--yellow)}
-.tab:hover:not(.active){background:rgba(0,0,0,.07);color:#000000}
-
+.tab.active{background:var(--yellow);color:#000;font-weight:700}
+.tab:hover:not(.active){background:rgba(0,0,0,.07);color:#000}
 .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.08)}
-
-/* card with image */
 .m-item{background:var(--off);overflow:hidden;cursor:pointer;transition:background .3s;position:relative}
 .m-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--yellow);transform:scaleX(0);transition:transform .35s}
 .m-item:hover{background:#fff}
@@ -84,6 +116,7 @@ section{padding:100px 52px}
 .m-desc{font-size:.7rem;line-height:1.75;color:var(--muted);margin-bottom:16px}
 .m-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--wood)}
 
+/* ── ROASTERS ── */
 #roasters{background:var(--dark);color:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 #roasters h2{font-family:'DM Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1.2;margin-bottom:24px}
 #roasters h2 em{color:var(--yellow)}
@@ -93,6 +126,8 @@ section{padding:100px 52px}
 .bean-card:hover{border-color:rgba(240,200,50,.3)}
 .bean-origin{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--yellow)}
 .bean-note{font-size:.62rem;line-height:1.6;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* ── VISIT ── */
 #visit{background:var(--off);display:grid;grid-template-columns:1fr 1fr;gap:80px}
 #visit h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,4.5rem);line-height:.9;margin-bottom:44px;color:var(--dark)}
 .v-block{margin-bottom:32px}
@@ -111,6 +146,8 @@ section{padding:100px 52px}
 .map-sub{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
 .map-cta{display:inline-block;margin-top:24px;padding:12px 28px;background:var(--yellow);color:var(--black);font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .2s}
 .map-cta:hover{background:var(--warm)}
+
+/* ── FOOTER ── */
 footer{background:var(--black);padding:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;border-top:1px solid rgba(240,200,50,.1)}
 .f-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.12em;color:var(--off)}
 .f-logo span{color:var(--yellow)}
@@ -121,9 +158,107 @@ footer{background:var(--black);padding:52px;display:grid;grid-template-columns:1
 .f-social a{width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:rgba(255,255,255,.3);text-decoration:none;transition:all .25s}
 .f-social a:hover{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
 hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
-</style>
 
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+/* ════════════════════════════════
+   RESPONSIVE — TABLET (≤ 900px)
+════════════════════════════════ */
+@media(max-width:900px){
+  nav{padding:14px 24px}
+  .n-links{display:none}
+  .n-order{display:none}
+  .n-burger{display:flex}
+
+  #hero{grid-template-columns:1fr;min-height:auto;padding-top:68px}
+  .hero-right{height:280px}
+  .hero-left{padding:48px 24px 180px}
+  .hero-stats{left:24px;bottom:20px;gap:24px}
+  .stat-num{font-size:1.7rem}
+
+  #about{grid-template-columns:1fr;gap:40px;padding:60px 24px}
+  .about-right{grid-template-columns:1fr 1fr}
+
+  section{padding:60px 24px}
+
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+
+  #roasters{grid-template-columns:1fr;gap:40px;padding:60px 24px}
+  .bean-grid{grid-template-columns:repeat(2,1fr)}
+
+  #visit{grid-template-columns:1fr;gap:0;padding:60px 24px}
+  .map-box{min-height:320px;margin-top:40px}
+
+  footer{grid-template-columns:1fr 1fr;padding:40px 24px;row-gap:24px}
+  .f-center{grid-column:span 2;order:3}
+  .f-social{justify-content:flex-end}
+
+  hr{margin:0 24px}
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 600px)
+════════════════════════════════ */
+@media(max-width:600px){
+  nav{padding:12px 18px}
+  .n-logo{font-size:1.1rem}
+
+  #hero{grid-template-columns:1fr;padding-top:60px}
+  .hero-right{height:220px}
+  .store-frame{width:72%}
+  .store-sign h2{font-size:1.8rem}
+  .hero-left{padding:36px 18px 160px}
+  .hero-h1{font-size:clamp(3.8rem,16vw,5.5rem)}
+  .hero-sub{font-size:.9rem;max-width:100%}
+  .hero-btns{flex-direction:column;gap:10px}
+  .btn-primary,.btn-ghost{padding:14px 24px;text-align:center;width:100%}
+  .hero-stats{left:18px;bottom:16px;gap:20px}
+  .stat-num{font-size:1.5rem}
+  .stat-label{font-size:.5rem}
+
+  .ticker-item{font-size:.82rem;padding:0 18px}
+
+  #about{padding:52px 18px;gap:36px}
+  #about h2{font-size:2rem}
+  .about-right{grid-template-columns:1fr 1fr;gap:10px}
+  .a-card{padding:24px 16px}
+  .a-n{font-size:2.4rem}
+
+  section#menu{padding:52px 18px}
+  .menu-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:32px}
+  .menu-tabs{width:100%}
+  .tab{flex:1;padding:10px 12px;font-size:.6rem;letter-spacing:.12em}
+  .menu-grid{grid-template-columns:1fr 1fr;gap:1px}
+  .m-img{height:150px}
+  .m-body{padding:16px 14px 20px}
+  .m-name{font-size:1rem}
+  .m-desc{font-size:.65rem}
+
+  #roasters{padding:52px 18px;gap:36px}
+  #roasters h2{font-size:1.9rem}
+  .bean-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .bean-card{padding:16px 14px}
+  .bean-origin{font-size:1.1rem}
+
+  #visit{padding:52px 18px}
+  #visit h2{font-size:2.6rem;margin-bottom:32px}
+  .map-box{min-height:280px;margin-top:32px}
+
+  footer{grid-template-columns:1fr;padding:32px 18px;gap:20px;text-align:center}
+  .f-center{grid-column:1;order:3}
+  .f-social{justify-content:center}
+
+  hr{margin:0 18px}
+  .mobile-menu{top:56px}
+}
+
+/* ── Very small screens (≤ 380px) ── */
+@media(max-width:380px){
+  .menu-grid{grid-template-columns:1fr}
+  .m-img{height:180px}
+  .bean-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
 
 <div class="cur" id="c"></div>
 <div class="cur-r" id="cr"></div>
@@ -137,7 +272,20 @@ hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
     <li><a href="#visit">Visit</a></li>
   </ul>
   <a class="n-order" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat</a>
+  <button class="n-burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" class="mm-link">Story</a></li>
+    <li><a href="#menu" class="mm-link">Menu</a></li>
+    <li><a href="#roasters" class="mm-link">Roasters</a></li>
+    <li><a href="#visit" class="mm-link">Visit</a></li>
+  </ul>
+  <a class="m-order-btn" href="https://www.talabat.com/egypt/restaurant/773933/kaffeine-republik-zamalek--26-july?aid=7583" target="_blank">Order on Talabat →</a>
+</div>
 
 <section id="hero">
   <div class="hero-left">
@@ -254,42 +402,52 @@ hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
 
 <script>
 const c=document.getElementById('c'),cr=document.getElementById('cr');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
-(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
-document.querySelectorAll('a,button,.m-item,.n-order,.btn-primary,.btn-ghost').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{c.style.transform='translate(-50%,-50%) scale(2.5)';cr.style.transform='translate(-50%,-50%) scale(1.5)';});
-  el.addEventListener('mouseleave',()=>{c.style.transform='translate(-50%,-50%) scale(1)';cr.style.transform='translate(-50%,-50%) scale(1)';});
+if(c&&cr){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
+  (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,.m-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{c.style.transform='translate(-50%,-50%) scale(2.5)';cr.style.transform='translate(-50%,-50%) scale(1.5)';});
+    el.addEventListener('mouseleave',()=>{c.style.transform='translate(-50%,-50%) scale(1)';cr.style.transform='translate(-50%,-50%) scale(1)';});
+  });
+}
+
+const burger=document.getElementById('burger');
+const mobileMenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
 });
+document.querySelectorAll('.mm-link').forEach(link=>{
+  link.addEventListener('click',()=>{
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+document.addEventListener('click',e=>{
+  if(!nav.contains(e.target)&&!mobileMenu.contains(e.target)){
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+});
+const nav=document.querySelector('nav');
 
 const menus={
   coffee:[
-    {tag:'Espresso',name:'Double Espresso',desc:'House-roasted blend. Bold, syrupy, with a dark chocolate finish.',price:'45 EGP',
-     img:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Flat White',desc:'Double ristretto with silky microfoam. Clean and precise.',price:'75 EGP',
-     img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Cappuccino',desc:'Equal parts espresso, steamed milk, and velvety foam.',price:'70 EGP',
-     img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80'},
-    {tag:'Espresso Bar',name:'Cortado',desc:'Espresso cut with warm milk. Small, strong, no fuss.',price:'65 EGP',
-     img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80'},
-    {tag:'Specialty',name:'Pour Over',desc:'Single origin, brewed to order. Ask your barista what\'s on rotation.',price:'85 EGP',
-     img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'},
-    {tag:'Cold',name:'24hr Cold Brew',desc:'Steeped overnight. Impossibly smooth, naturally sweet.',price:'80 EGP',
-     img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'},
+    {tag:'Espresso',name:'Double Espresso',desc:'House-roasted blend. Bold, syrupy, with a dark chocolate finish.',price:'45 EGP',img:'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80'},
+    {tag:'Espresso Bar',name:'Flat White',desc:'Double ristretto with silky microfoam. Clean and precise.',price:'75 EGP',img:'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80'},
+    {tag:'Espresso Bar',name:'Cappuccino',desc:'Equal parts espresso, steamed milk, and velvety foam.',price:'70 EGP',img:'https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=80'},
+    {tag:'Espresso Bar',name:'Cortado',desc:'Espresso cut with warm milk. Small, strong, no fuss.',price:'65 EGP',img:'https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=80'},
+    {tag:'Specialty',name:'Pour Over',desc:"Single origin, brewed to order. Ask your barista what's on rotation.",price:'85 EGP',img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80'},
+    {tag:'Cold',name:'24hr Cold Brew',desc:'Steeped overnight. Impossibly smooth, naturally sweet.',price:'80 EGP',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80'},
   ],
   food:[
-    {tag:'Pastry',name:'Chocolate Brownie',desc:'Smooth and chocolaty. A house favorite in every review.',price:'65 EGP',
-     img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80'},
-    {tag:'Pastry',name:'Butter Croissant',desc:'Freshly baked, laminated, golden. As it should be.',price:'55 EGP',
-     img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'},
-    {tag:'Pastry',name:'Almond Croissant',desc:'Twice-baked with frangipane cream and toasted almonds.',price:'75 EGP',
-     img:'https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=80'},
-    {tag:'Bites',name:'Smoked Salmon Croissant',desc:'Flaky croissant, cream cheese, smoked salmon, dill.',price:'125 EGP',
-     img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80'},
-    {tag:'Bites',name:'Cheese & Egg Toast',desc:'Thick sourdough, soft scrambled egg, aged cheddar, chilli flakes.',price:'95 EGP',
-     img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80'},
-    {tag:'Retail',name:'Bean Bag — 250g',desc:'Take home a freshly roasted bag. Ask which origin is on today.',price:'320 EGP',
-     img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80'},
+    {tag:'Pastry',name:'Chocolate Brownie',desc:'Smooth and chocolaty. A house favorite in every review.',price:'65 EGP',img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80'},
+    {tag:'Pastry',name:'Butter Croissant',desc:'Freshly baked, laminated, golden. As it should be.',price:'55 EGP',img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'},
+    {tag:'Pastry',name:'Almond Croissant',desc:'Twice-baked with frangipane cream and toasted almonds.',price:'75 EGP',img:'https://images.unsplash.com/photo-1623334044303-241021148842?w=600&q=80'},
+    {tag:'Bites',name:'Smoked Salmon Croissant',desc:'Flaky croissant, cream cheese, smoked salmon, dill.',price:'125 EGP',img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80'},
+    {tag:'Bites',name:'Cheese & Egg Toast',desc:'Thick sourdough, soft scrambled egg, aged cheddar, chilli flakes.',price:'95 EGP',img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80'},
+    {tag:'Retail',name:'Bean Bag — 250g',desc:'Take home a freshly roasted bag. Ask which origin is on today.',price:'320 EGP',img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=80'},
   ]
 };
 
@@ -297,8 +455,7 @@ function renderMenu(cat){
   const g=document.getElementById('menuGrid');
   g.innerHTML=menus[cat].map(i=>`
     <div class="m-item">
-      <img class="m-img" src="${i.img}" alt="${i.name}" loading="lazy"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <img class="m-img" src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="m-img-placeholder" style="display:none">☕</div>
       <div class="m-body">
         <p class="m-tag">${i.tag}</p>
@@ -325,9 +482,11 @@ renderMenu('coffee');
 
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
-},{threshold:.12});
+},{threshold:.08});
 document.querySelectorAll('.a-card,.v-block,.bean-card').forEach(el=>{
   el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .6s ease,transform .6s ease';
   obs.observe(el);
 });
 </script>
+</body>
+</html>
