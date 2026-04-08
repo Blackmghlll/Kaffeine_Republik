@@ -268,9 +268,32 @@ hr{border:none;border-top:1px solid rgba(0,0,0,.06);margin:0 52px}
   .mobile-menu{top:57px}
  
   #hero{padding-top:57px}
-  .hero-right{height:210px}
-  .store-frame{width:70%}
-  .store-sign h2{font-size:1.7rem}
+  
+  /* ✨ تعديل مهم هنا */
+  .hero-right{
+    height:260px; /* كان 210px */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* ✨ تعديل الفريم */
+  .store-frame{
+    position:absolute;
+    top:50%;
+    bottom:auto;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:75%;
+    max-width:300px;
+  }
+
+  /* ✨ تصغير الخط عشان يبان كامل */
+  .store-sign h2{
+    font-size:1.5rem;
+    line-height:1;
+  }
+
   .hero-left{padding:32px 18px 155px}
   body.ar .hero-left{padding:32px 18px 155px}
   .hero-h1{font-size:clamp(3.6rem,15vw,5.2rem)}
